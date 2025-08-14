@@ -1,0 +1,12 @@
+<% layout('partials/layout', { school }) %>
+<section>
+  <h1>Invoices</h1>
+  <table>
+    <thead><tr><th>Invoice</th><th>Student ID</th><th>Total</th><th>Status</th><th>Created</th></tr></thead>
+    <tbody>
+    <% invoices.forEach(i => { %>
+      <tr><td><%= i.invoiceNo %></td><td><%= i.studentId %></td><td>₹ <%= i.totalAmount %></td><td><%= i.status %></td><td><%= new Date(i.createdAt).toLocaleString() %></td></tr>
+    <% }) %>
+    </tbody>
+  </table>
+</section>

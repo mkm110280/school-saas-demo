@@ -1,0 +1,39 @@
+<% layout('partials/layout', { school }) %>
+<section>
+  <h1>Dashboard</h1>
+  <div class="cards">
+    <div class="card">
+      <div class="card-title">Students</div>
+      <div class="card-value"><%= stats.studentsCount %></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Outstanding Fees</div>
+      <div class="card-value">₹ <%= stats.totalDue %></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <h2>Latest Students</h2>
+      <table>
+        <thead><tr><th>Name</th><th>Admission No</th></tr></thead>
+        <tbody>
+          <% latestStudents.forEach(s => { %>
+            <tr><td><%= s.name %></td><td><%= s.admissionNo %></td></tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h2>Recent Invoices</h2>
+      <table>
+        <thead><tr><th>Invoice</th><th>Student</th><th>Total</th><th>Status</th></tr></thead>
+        <tbody>
+          <% invoices.forEach(i => { %>
+            <tr><td><%= i.invoiceNo %></td><td><%= i.studentId %></td><td>₹ <%= i.totalAmount %></td><td><%= i.status %></td></tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

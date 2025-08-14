@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = env("DATABASE_PROVIDER")
+  url      = env("DATABASE_URL")
+}
+
+model School {
+  id               String   @id
+  name             String
+  plan             String
+  stripeCustomerId String?
+  users            User[]
+  students         Student[]
+  invoices         Invoice[]
+  journalEntries   JournalEntry[]
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model User {
+  id        String   @id
+  email     String   @unique
+  password  String
+  name      String
+  role      String
+  schoolId  String
+  school    School   @relation(fields: [schoolId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Student {
+  id          String   @id @default(cuid())
+  name        String
+  admissionNo String   @unique
+  schoolId    String
+  school      School   @relation(fields: [schoolId], references: [id])
+  invoices    Invoice[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Invoice {
+  id          String       @id @default(cuid())
+  invoiceNo   String       @unique
+  schoolId    String
+  school      School       @relation(fields: [schoolId], references: [id])
+  studentId   String
+  student     Student      @relation(fields: [studentId], references: [id])
+  totalAmount Int
+  status      String
+  items       InvoiceItem[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model InvoiceItem {
+  id        String  @id @default(cuid())
+  desc      String
+  amount    Int
+  invoiceId String
+  invoice   Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+}
+
+model JournalEntry {
+  id        String   @id @default(cuid())
+  schoolId  String
+  school    School   @relation(fields: [schoolId], references: [id])
+  refType   String
+  refId     String
+  lines     String
+  createdAt DateTime @default(now())
+}

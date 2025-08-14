@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= school ? school.name + ' | ' : '' %>School SaaS Demo</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><strong>School SaaS</strong></div>
+    <div class="school"><%= school ? school.name : '' %></div>
+  </header>
+  <div class="container">
+    <aside class="sidebar">
+      <nav>
+        <a href="/?schoolId=<%= school?.id %>">Dashboard</a>
+        <a href="/students?schoolId=<%= school?.id %>">Students</a>
+        <a href="/invoices?schoolId=<%= school?.id %>">Invoices</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <%- body %>
+    </main>
+  </div>
+  <footer class="footer">Demo • Multi-tenant • No payment gateway • Powered by Express + Prisma</footer>
+</body>
+</html>

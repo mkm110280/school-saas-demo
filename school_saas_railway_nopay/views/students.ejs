@@ -1,0 +1,20 @@
+<% layout('partials/layout', { school }) %>
+<section>
+  <h1>Students</h1>
+  <form class="card form" method="post" action="/students?schoolId=<%= school.id %>">
+    <div class="row">
+      <input type="text" name="name" placeholder="Student Name" required />
+      <input type="text" name="admissionNo" placeholder="Admission No" required />
+      <button type="submit">Add</button>
+    </div>
+  </form>
+
+  <table>
+    <thead><tr><th>Name</th><th>Admission No</th><th>Created</th></tr></thead>
+    <tbody>
+    <% students.forEach(s => { %>
+      <tr><td><%= s.name %></td><td><%= s.admissionNo %></td><td><%= new Date(s.createdAt).toLocaleString() %></td></tr>
+    <% }) %>
+    </tbody>
+  </table>
+</section>
